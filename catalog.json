@@ -1,0 +1,117 @@
+{
+  "name": "deedspread",
+  "version": "1.0.0",
+  "endpoint": "https://deedspread.com/api/mcp",
+  "transport": "streamable-http",
+  "openapi": "https://deedspread.com/openapi.json",
+  "documentation": "https://deedspread.com/mcp",
+  "server_card": "https://deedspread.com/.well-known/mcp/server-card.json",
+  "api_catalog": "https://deedspread.com/.well-known/api-catalog",
+  "agent_guide": "https://deedspread.com/agents.md",
+  "coverage": {
+    "channels_count": 20,
+    "states_count": 51
+  },
+  "tools": [
+    {
+      "name": "describe_coverage",
+      "auth": "anonymous",
+      "readOnly": true,
+      "description": "Latest source sync, successful sync and active auction counts by county and channel across 20 official US statutory feeds.",
+      "parameters": {}
+    },
+    {
+      "name": "count_auctions",
+      "auth": "anonymous",
+      "readOnly": true,
+      "description": "Count active US foreclosure, sheriff sale, tax deed, trustee, HUD REO, or IRS seizure listings matching public filters.",
+      "parameters": {
+        "keyword": "Optional text search (1..150 chars)",
+        "state": "2-letter US state code (e.g. FL, NJ, PA, TX, CA) or 'federal'",
+        "county": "County name filter (e.g. Hillsborough, Bergen, Harris)",
+        "auction_type": "judicial_foreclosure | tax_deed | sheriff_sale | federal_reo | bank_reo | irs_seizure | trustee_sale | federal_forfeiture | federal_surplus",
+        "channel": "Specific statutory channel identifier (see describe_coverage)",
+        "closing_within_days": "Integer 0..365",
+        "min_equity_pct": "Minimum estimated equity discount percentage (-100000..100)",
+        "exclude_sfha": "Boolean — exclude FEMA Special Flood Hazard Areas",
+        "min_adjournments": "Minimum observed court/sheriff postponements (0..100)"
+      }
+    },
+    {
+      "name": "sample_auctions",
+      "auth": "anonymous",
+      "readOnly": true,
+      "description": "Return at most one complete unredacted sample dossier per channel matching public filters.",
+      "parameters": {
+        "keyword": "Optional text search",
+        "state": "Optional 2-letter US state code or 'federal'",
+        "county": "Optional county name",
+        "channel": "Optional channel filter",
+        "auction_type": "Optional sale type filter",
+        "closing_within_days": "Optional integer 0..365",
+        "min_equity_pct": "Optional number",
+        "exclude_sfha": "Optional boolean",
+        "min_adjournments": "Optional integer 0..100"
+      }
+    },
+    {
+      "name": "calculate_underwriting",
+      "auth": "anonymous",
+      "readOnly": true,
+      "description": "Calculate maximum auction bid, FL § 28.24 / NJ 20% deposit & clerk fees, all-in cost, gross yield, refinance proceeds, and BRRRR cash-on-cash return.",
+      "parameters": {
+        "bid": "Proposed auction bid in USD (required)",
+        "after_repair_value": "Estimated ARV in USD (required)",
+        "repairs": "Estimated rehab cost in USD (required)",
+        "monthly_rent": "Estimated monthly rent in USD (required)",
+        "fixed_costs": "Closing, holding, eviction & surviving senior liens in USD (default 0)",
+        "monthly_expenses": "Monthly operating expenses in USD (default 0)",
+        "monthly_debt_service": "Monthly post-refinance debt service in USD (default 0)",
+        "target_margin_pct": "Target equity/profit margin % (default 20)",
+        "refinance_ltv_pct": "BRRRR refinance LTV % (default 75)",
+        "deposit_pct": "Required auction deposit % (e.g. 5 FL, 20 NJ)",
+        "fee_pct": "Clerk/auction fee % above first $500 (e.g. 1.5 FL)",
+        "first_500_fee_pct": "Tiered fee % on first $500 (e.g. 3 for FL § 28.24)"
+      }
+    },
+    {
+      "name": "search_auctions",
+      "auth": "bearer",
+      "readOnly": true,
+      "description": "Search and page through live US statutory auctions using your plan allowance (Free: 5 rows/call; Pro: 50; Investor: 100).",
+      "parameters": {
+        "keyword": "Address, city, ZIP, or case keyword (1..150 chars)",
+        "state": "2-letter US state code or 'federal'",
+        "county": "County name",
+        "auction_type": "judicial_foreclosure | tax_deed | sheriff_sale | federal_reo | bank_reo | irs_seizure | trustee_sale | federal_forfeiture | federal_surplus",
+        "channel": "Source channel filter",
+        "closing_within_days": "Integer 0..365",
+        "min_equity_pct": "Minimum estimated equity % (-100000..100)",
+        "exclude_sfha": "Boolean — exclude FEMA Special Flood Hazard Areas",
+        "min_adjournments": "Minimum postponement count (0..100)",
+        "sort": "closing | equity | yield | score | adjournments | bid (default closing)",
+        "page": "Page number 1..10000 (default 1)",
+        "limit": "Rows per request 1..100 (bounded by plan)"
+      }
+    },
+    {
+      "name": "get_auction_dossier",
+      "auth": "bearer",
+      "readOnly": true,
+      "description": "Fetch full parcel dossier, official source_url, postponement event history, Zillow/HUD/ACS/FEMA intel, and decoded IRS Form 2434-B senior liens.",
+      "parameters": {
+        "key": "32-character lowercase hex public auction key"
+      }
+    },
+    {
+      "name": "list_recent_changes",
+      "auth": "bearer",
+      "readOnly": true,
+      "description": "List new listings, postponements, price drops, and cancellations observed over the trailing 24h or 7d window.",
+      "parameters": {
+        "window": "24h | 7d (default 24h)",
+        "limit": "Rows per request 1..100 (bounded by plan)"
+      }
+    }
+  ]
+}

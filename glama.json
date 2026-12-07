@@ -1,0 +1,8 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["deedspread"],
+  "name": "DeedSpread US Foreclosure & Auction Data MCP Server",
+  "homepage": "https://deedspread.com/mcp",
+  "repository": "https://github.com/deedspread/deedspread-mcp",
+  "license": "MIT"
+}

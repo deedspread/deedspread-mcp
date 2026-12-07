@@ -1,0 +1,25 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: DeedSpread API Key (Optional)
+        description: Optional Bearer API key for search_auctions, get_auction_dossier, and list_recent_changes. Leave empty for 4 free anonymous tools.
+      mcpUrl:
+        type: string
+        title: Hosted MCP Endpoint URL (Optional)
+        default: https://deedspread.com/api/mcp
+        description: Defaults to the hosted Streamable HTTP endpoint at https://deedspread.com/api/mcp.
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.apiKey) env.DEEDSPREAD_API_KEY = config.apiKey;
+      if (config.mcpUrl) env.DEEDSPREAD_MCP_URL = config.mcpUrl;
+      return {
+        command: 'node',
+        args: ['src/index.mjs'],
+        env
+      };
+    }

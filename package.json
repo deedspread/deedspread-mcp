@@ -1,0 +1,47 @@
+{
+  "name": "@deedspread/mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) client and stdio bridge for DeedSpread US foreclosure, sheriff sale, tax deed, HUD REO, and IRS Form 2434-B auction data.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://deedspread.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deedspread/deedspread-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "real-estate",
+    "foreclosure",
+    "sheriff-sale",
+    "tax-deed",
+    "trustee-sale",
+    "hud-homes",
+    "irs-auctions",
+    "claude",
+    "cursor",
+    "chatgpt"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "deedspread-mcp": "./src/index.mjs"
+  },
+  "files": [
+    "src/",
+    "catalog.json",
+    "server.json",
+    "glama.json",
+    "smithery.yaml",
+    "Dockerfile",
+    ".dockerignore",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./src/index.mjs",
+    "test": "node --test ./test/bridge.test.mjs"
+  }
+}
