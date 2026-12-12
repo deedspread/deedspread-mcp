@@ -78,7 +78,7 @@
       "name": "search_auctions",
       "auth": "bearer",
       "readOnly": true,
-      "description": "Search and page through live US statutory auctions using your plan allowance (Free: 5 rows/call; Pro: 50; Investor: 100).",
+      "description": "Search and page through live US statutory auctions using your plan allowance (Free: 3 rows/call; Pro: 50; Investor: 100).",
       "parameters": {
         "keyword": "Address, city, ZIP, or case keyword (1..150 chars)",
         "state": "2-letter US state code or 'federal'",
