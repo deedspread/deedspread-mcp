@@ -32,8 +32,9 @@
         "auction_type": "judicial_foreclosure | tax_deed | land_bank | sheriff_sale | federal_reo | bank_reo | irs_seizure | trustee_sale | federal_forfeiture | federal_surplus",
         "channel": "Specific statutory channel identifier (see describe_coverage)",
         "closing_within_days": "Integer 0..365",
+        "min_equity": "Minimum estimated gross equity spread in USD (0..100000000)",
         "min_equity_pct": "Minimum estimated equity discount percentage (-100000..100)",
-        "exclude_sfha": "Boolean — exclude FEMA Special Flood Hazard Areas",
+        "exclude_sfha": "Boolean — exclude known FEMA Special Flood Hazard Areas (unmapped parcels remain)",
         "min_adjournments": "Minimum observed court/sheriff postponements (0..100)"
       }
     },
@@ -49,8 +50,9 @@
         "channel": "Optional channel filter",
         "auction_type": "Optional sale type filter",
         "closing_within_days": "Optional integer 0..365",
+        "min_equity": "Optional minimum estimated gross equity spread in USD (0..100000000)",
         "min_equity_pct": "Optional number",
-        "exclude_sfha": "Optional boolean",
+        "exclude_sfha": "Optional boolean — exclude known FEMA SFHA (unmapped parcels remain)",
         "min_adjournments": "Optional integer 0..100"
       }
     },
@@ -86,8 +88,9 @@
         "auction_type": "judicial_foreclosure | tax_deed | land_bank | sheriff_sale | federal_reo | bank_reo | irs_seizure | trustee_sale | federal_forfeiture | federal_surplus",
         "channel": "Source channel filter",
         "closing_within_days": "Integer 0..365",
+        "min_equity": "Minimum estimated gross equity spread in USD (0..100000000)",
         "min_equity_pct": "Minimum estimated equity % (-100000..100)",
-        "exclude_sfha": "Boolean — exclude FEMA Special Flood Hazard Areas",
+        "exclude_sfha": "Boolean — exclude known FEMA Special Flood Hazard Areas (unmapped parcels remain)",
         "min_adjournments": "Minimum postponement count (0..100)",
         "sort": "featured | closing | equity | yield | score | adjournments | bid (default featured)",
         "page": "Page number 1..10000 (default 1)",
