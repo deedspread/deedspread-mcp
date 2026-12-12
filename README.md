@@ -105,7 +105,7 @@ See [`catalog.json`](./catalog.json) for machine-readable parameter schemas.
 | Plan | Price | MCP / API Allowance | CSV & Scope |
 |---|---|---|---|
 | **Anonymous** | $0 | Unlimited calls to 4 read-only discovery & calculator tools | Zero signup |
-| **Free** | $0 / mo | 30 newly unlocked parcels/UTC month (5/day, up to 5 rows/call) | 1 full sample per channel |
+| **Free** | $0 / mo | 10 newly unlocked parcels/UTC month (3/day, up to 3 rows/call) | 1 full sample per channel |
 | **Pro Single-State** | $29 / mo ($288 / yr) | 1,000 calls/UTC month (up to 50 rows/call) | 1 chosen state + all 7 nationwide federal/VA/GSE/IRS feeds + separate 500 CSV rows/mo |
 | **Investor All-States** | $79 / mo ($768 / yr) | 10,000 calls/UTC month (up to 100 rows/call) | All 50 US states + federal feeds + unlimited CSV + webhooks |
 
