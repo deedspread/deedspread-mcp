@@ -90,7 +90,7 @@ See [`catalog.json`](./catalog.json) for machine-readable parameter schemas.
 
 | Tool | Auth Tier | Description |
 |---|---|---|
-| `describe_coverage` | Anonymous ($0) | Latest UTC sync timestamps and active auction totals across all 20 monitored statutory channels and counties. |
+| `describe_coverage` | Anonymous ($0) | Latest UTC sync timestamps and active auction totals across all 26 monitored statutory channels and counties. |
 | `count_auctions` | Anonymous ($0) | Count active listings matching state, county, sale type, channel, FEMA flood zone, equity, or closing-window filters. |
 | `sample_auctions` | Anonymous ($0) | Return one complete unredacted sample dossier per channel to inspect schema and enrichment fields before subscribing. |
 | `calculate_underwriting` | Anonymous ($0) | Compute maximum auction bid, FL § 28.24 / NJ 20% deposits & clerk fees, all-in cost, gross yield, and BRRRR cash-on-cash. |

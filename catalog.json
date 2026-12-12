@@ -9,7 +9,7 @@
   "api_catalog": "https://deedspread.com/.well-known/api-catalog",
   "agent_guide": "https://deedspread.com/agents.md",
   "coverage": {
-    "channels_count": 20,
+    "channels_count": 26,
     "states_count": 51
   },
   "tools": [
@@ -17,7 +17,7 @@
       "name": "describe_coverage",
       "auth": "anonymous",
       "readOnly": true,
-      "description": "Latest source sync, successful sync and active auction counts by county and channel across 20 official US statutory feeds.",
+      "description": "Latest source sync, successful sync and active auction counts by county and channel across 26 official US statutory feeds.",
       "parameters": {}
     },
     {

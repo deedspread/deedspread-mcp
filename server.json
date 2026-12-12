@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.deedspread/mcp",
   "title": "DeedSpread US Foreclosure & Auction Data",
-  "description": "20 official US foreclosure, sheriff sale, tax deed, HUD REO & IRS 2434-B feeds + max-bid tools.",
+  "description": "26 official US foreclosure, sheriff sale, tax deed, HUD REO & IRS 2434-B feeds + max-bid tools.",
   "websiteUrl": "https://deedspread.com/mcp",
   "repository": {
     "url": "https://github.com/deedspread/deedspread-mcp",
