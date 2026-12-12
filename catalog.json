@@ -89,7 +89,7 @@
         "min_equity_pct": "Minimum estimated equity % (-100000..100)",
         "exclude_sfha": "Boolean — exclude FEMA Special Flood Hazard Areas",
         "min_adjournments": "Minimum postponement count (0..100)",
-        "sort": "closing | equity | yield | score | adjournments | bid (default closing)",
+        "sort": "featured | closing | equity | yield | score | adjournments | bid (default featured)",
         "page": "Page number 1..10000 (default 1)",
         "limit": "Rows per request 1..100 (bounded by plan)"
       }
